@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valutazione interattiva - Barcelona tra colori ed emozioni</title>
+<style>
+:root{--bg:#fffaf2;--card:#ffffff;--ink:#24324a;--green:#57b65f;--teal:#1fa88a;--blue:#4f8bd8;--pink:#e91e8f;--orange:#ff8a3d;--line:#d8e1ea}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#fffaf2,#fffefb);color:var(--ink)}
+.container{max-width:1100px;margin:22px auto;padding:18px} .header{background:linear-gradient(135deg,#63c56d,#4cb76c);color:#fff;padding:22px;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.header h1{margin:0;font-size:32px} .header p{margin:6px 0 0;font-size:16px;opacity:.95}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px} .grid3r{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px} label{font-weight:700} input[type=text],input[type=date],textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:15px;background:#fff}
+textarea{min-height:84px;resize:vertical} .section{border-radius:18px;padding:14px;border:2px solid var(--line);margin-top:14px} .s1{border-color:#7ccf78}.s2{border-color:#6aa0e8}.s3{border-color:#f39acb}.s4{border-color:#ffb16c}
+.section h2{margin:0 0 10px;font-size:21px} .sub{font-weight:700;margin:12px 0 8px}
+.choice{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;cursor:pointer;transition:.15s;min-height:78px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px}
+.choice .emoji{font-size:30px;line-height:1} .choice strong{font-size:14px}.choice span{font-size:12px;color:#566}
+.choice.selected{border-color:#2b7cff;background:#eaf2ff;box-shadow:0 0 0 3px rgba(43,124,255,.12) inset}
+.checks{display:flex;gap:14px;flex-wrap:wrap} .check{display:flex;align-items:center;gap:8px;padding:9px 11px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.check input{width:18px;height:18px}
+.table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:14px} .table th,.table td{padding:8px 10px;vertical-align:middle}
+.table th{text-align:left;color:#4a5b73;font-size:13px} .rowbox{background:#fff7e9;border:1px solid #eed7b7;border-radius:10px}
+.dot{display:inline-flex;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;align-items:center;justify-content:center;font-size:11px;line-height:1;color:transparent;cursor:pointer}
+.dot.active{color:#fff;background:currentColor}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px} .legend .box{border-radius:12px;padding:10px 12px;color:#fff;font-weight:700}
+.green{background:var(--green)} .yellow{background:#f1b63b} .red{background:#c73b4b}
+.small{font-size:13px;color:#5d6b82} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:#ff7a59;color:#fff}.secondary{background:#e9eef5;color:#243447}
+@media print{body{background:#fff}.container{max-width:none;margin:0;padding:0}.card,.header{box-shadow:none}.no-print{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📋 VALUTAZIONE INTERATTIVA</h1>
+    <p>UDA «Barcelona tra colori ed emozioni» — Rubrica di osservazione e check-list disciplinare</p>
+  </div>
+
+  <div class="card">
+    <div class="grid3">
+      <div class="field"><label>ALUNNO</label><input type="text" value="Marco (nome di fantasia)"></div>
+      <div class="field"><label>CLASSE</label><input type="text" value="II Sc. Sec. I grado"></div>
+      <div class="field"><label>DATA OSSERVAZIONE</label><input type="date"></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="field"><label>DIAGNOSI</label><input type="text" value="Disturbo dello Spettro Autistico, livello 3"></div>
+      <div class="field"><label>SCUOLA</label><input type="text" value='I.C. «Pietro Vanni», Viterbo'></div>
+      <div class="field"><label>SPECIALIZZANDA</label><input type="text" value="Paola D'Orazi — TFA Sostegno X ciclo"></div>
+    </div>
+  </div>
+
+  <div class="card section s1">
+    <h2>1. Relazione, interazione e socializzazione</h2>
+    <table class="table rubric" data-scale="4">
+      <tr><th>Descrittore</th><th>Ottimo</th><th>Buono</th><th>Sufficiente</th><th>Da migliorare</th></tr>
+      <tr class="rowbox"><td>Partecipazione al gruppo pesato</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Rispetto di turni e regole condivise</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Saluto e scambio comunicativo con i compagni</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+    </table>
+    <div class="sub">LIVELLO COMPLESSIVO DELLA DIMENSIONE</div>
+    <div class="grid4 levels"><div class="choice"><div class="emoji">🌟</div><strong>OTTIMO</strong></div><div class="choice"><div class="emoji">👍</div><strong>BUONO</strong></div><div class="choice"><div class="emoji">🟡</div><strong>SUFFICIENTE</strong></div><div class="choice"><div class="emoji">🛠️</div><strong>DA MIGLIORARE</strong></div></div>
+  </div>
+
+  <div class="card section s2">
+    <h2>2. Comunicazione e linguaggio</h2>
+    <table class="table rubric">
+      <tr><th>Descrittore</th><th>Ottimo</th><th>Buono</th><th>Sufficiente</th><th>Da migliorare</th></tr>
+      <tr class="rowbox"><td>Uso della CAA per le domande-stop di Edpuzzle</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Composizione di micro-testi con SymWriter</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Acquisizione del lessico in spagnolo</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Scrittura in stampato maiuscolo</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+    </table>
+    <div class="sub">LIVELLO COMPLESSIVO DELLA DIMENSIONE</div>
+    <div class="grid4 levels"><div class="choice"><div class="emoji">🌟</div><strong>OTTIMO</strong></div><div class="choice"><div class="emoji">👍</div><strong>BUONO</strong></div><div class="choice"><div class="emoji">🟡</div><strong>SUFFICIENTE</strong></div><div class="choice"><div class="emoji">🛠️</div><strong>DA MIGLIORARE</strong></div></div>
+  </div>
+
+  <div class="card section s3">
+    <h2>3. Cognitiva, neuropsicologica e dell'apprendimento</h2>
+    <table class="table rubric">
+      <tr><th>Descrittore</th><th>Ottimo</th><th>Buono</th><th>Sufficiente</th><th>Da migliorare</th></tr>
+      <tr class="rowbox"><td>Localizzazione di Barcelona sulla cartina europea</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Ordinamento cronologico</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Associazione luogo → colore-emozione → simbolo CAA</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Riconoscimento e denominazione delle 6 emozioni</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Tempo di attenzione sostenuta</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+    </table>
+    <div class="sub">LIVELLO COMPLESSIVO DELLA DIMENSIONE</div>
+    <div class="grid4 levels"><div class="choice"><div class="emoji">🌟</div><strong>OTTIMO</strong></div><div class="choice"><div class="emoji">👍</div><strong>BUONO</strong></div><div class="choice"><div class="emoji">🟡</div><strong>SUFFICIENTE</strong></div><div class="choice"><div class="emoji">🛠️</div><strong>DA MIGLIORARE</strong></div></div>
+  </div>
+
+  <div class="card section s4">
+    <h2>4. Autonomia e orientamento</h2>
+    <table class="table rubric">
+      <tr><th>Descrittore</th><th>Ottimo</th><th>Buono</th><th>Sufficiente</th><th>Da migliorare</th></tr>
+      <tr class="rowbox"><td>Gestione del materiale di lavoro</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Orientamento tra aula, lab. di Arte e stanza Snoezelen</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+      <tr class="rowbox"><td>Richiesta di pausa sensoriale</td><td><span class="dot" data-value="4" style="color:var(--green)">4</span></td><td><span class="dot" data-value="3" style="color:#2f8f56">3</span></td><td><span class="dot" data-value="2" style="color:#c58a1a">2</span></td><td><span class="dot" data-value="1" style="color:#c73b4b">1</span></td></tr>
+    </table>
+    <div class="sub">LIVELLO COMPLESSIVO DELLA DIMENSIONE</div>
+    <div class="grid4 levels"><div class="choice"><div class="emoji">🌟</div><strong>OTTIMO</strong></div><div class="choice"><div class="emoji">👍</div><strong>BUONO</strong></div><div class="choice"><div class="emoji">🟡</div><strong>SUFFICIENTE</strong></div><div class="choice"><div class="emoji">🛠️</div><strong>DA MIGLIORARE</strong></div></div>
+  </div>
+
+  <div class="card section s1">
+    <h2>Check-list disciplinare</h2>
+    <div class="sub">GEOGRAFIA — 1ª ora</div>
+    <div class="checks disc"><label class="check"><input type="checkbox">RAGGIUNTO</label><label class="check"><input type="checkbox">PARZIALMENTE</label><label class="check"><input type="checkbox">DA RIPRENDERE</label></div>
+    <div class="field" style="margin-top:10px"><textarea placeholder="Obiettivo/nota...">Localizza Viterbo e Barcelona sulla cartina europea</textarea></div>
+    <div class="sub">STORIA — 2ª ora</div>
+    <div class="checks disc"><label class="check"><input type="checkbox">RAGGIUNTO</label><label class="check"><input type="checkbox">PARZIALMENTE</label><label class="check"><input type="checkbox">DA RIPRENDERE</label></div>
+    <div class="field" style="margin-top:10px"><textarea>Riconosce i 7 eventi del viaggio e li ordina cronologicamente</textarea></div>
+    <div class="sub">ARTE E IMMAGINE — 3ª ora</div>
+    <div class="checks disc"><label class="check"><input type="checkbox">RAGGIUNTO</label><label class="check"><input type="checkbox">PARZIALMENTE</label><label class="check"><input type="checkbox">DA RIPRENDERE</label></div>
+    <div class="field" style="margin-top:10px"><textarea>Riconosce la tecnica del Caviardage e realizza un'opera visiva personale</textarea></div>
+    <div class="sub">SPAGNOLO (L2) — 4ª ora</div>
+    <div class="checks disc"><label class="check"><input type="checkbox">RAGGIUNTO</label><label class="check"><input type="checkbox">PARZIALMENTE</label><label class="check"><input type="checkbox">DA RIPRENDERE</label></div>
+    <div class="field" style="margin-top:10px"><textarea>Seleziona i simboli ARASAAC e compone frasi con SymWriter</textarea></div>
+  </div>
+
+  <div class="card">
+    <div class="sub">NOTE OSSERVATIVE APERTE</div>
+    <textarea></textarea>
+    <div class="grid3" style="margin-top:12px">
+      <div class="field"><label>Firma insegnante di sostegno</label><input type="text"></div>
+      <div class="field"><label>Firma docenti curricolari</label><input type="text"></div>
+      <div class="field"><label>Data</label><input type="date"></div>
+    </div>
+  </div>
+
+  <div class="card no-print row">
+    <button class="primary" onclick="window.print()">Stampa / Salva PDF</button>
+    <button class="secondary" onclick="resetAll()">Azzera tutto</button>
+    <span class="small">Le selezioni sono cliccabili e il file è pronto per l'uso in classe.</span>
+  </div>
+</div>
+<script>
+function setup(){
+  document.querySelectorAll('.levels').forEach(group=>{const items=[...group.querySelectorAll('.choice')];items.forEach((item,idx)=>item.addEventListener('click',()=>{items.forEach(x=>x.classList.remove('selected'));item.classList.add('selected')}))});
+  document.querySelectorAll('.rubric .dot').forEach(dot=>dot.addEventListener('click',()=>{
+    const row=dot.closest('tr'); row.querySelectorAll('.dot').forEach(d=>d.classList.remove('active')); dot.classList.add('active');
+  }));
+  document.querySelectorAll('.disc .check').forEach(ch=>ch.addEventListener('click',e=>{const inp=ch.querySelector('input'); if(e.target.tagName!=='INPUT'){inp.checked=!inp.checked;}}));
+}
+function resetAll(){document.querySelectorAll('.selected,.active').forEach(x=>x.classList.remove('selected','active'));document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);}
+setup();
+</script>
+</body>
+</html>
